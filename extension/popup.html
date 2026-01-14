@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClickFlow Recorder</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <h1>ClickFlow Recorder</h1>
+      <p class="hint">
+        Record your signup + purchase flow on approved sites, then replay it.
+      </p>
+      <div class="controls">
+        <button id="recordButton">Start recording</button>
+        <button id="stopButton" disabled>Stop recording</button>
+        <button id="playButton">Play steps</button>
+        <button id="clearButton" class="secondary">Clear steps</button>
+      </div>
+      <section class="templates">
+        <h2>Templates</h2>
+        <label class="field">
+          <span>Template name</span>
+          <input id="templateName" type="text" placeholder="Signup + purchase v1" />
+        </label>
+        <div class="template-actions">
+          <button id="saveTemplateButton">Save current steps</button>
+          <button id="suggestNameButton" class="secondary">Suggest name</button>
+        </div>
+        <label class="field">
+          <span>Saved templates</span>
+          <select id="templateSelect"></select>
+        </label>
+        <button id="loadTemplateButton" class="secondary">Load selected template</button>
+        <p class="template-status" id="templateStatus">No templates saved yet.</p>
+      </section>
+      <section class="templates">
+        <h2>Gemini AI</h2>
+        <label class="field">
+          <span>Gemini API key</span>
+          <input id="geminiKeyInput" type="password" placeholder="Paste key once" />
+        </label>
+        <div class="template-actions">
+          <button id="saveGeminiKeyButton">Save API key</button>
+        </div>
+        <p class="template-status" id="geminiStatus">No API key saved yet.</p>
+      </section>
+      <p class="status" id="statusText">Idle</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
